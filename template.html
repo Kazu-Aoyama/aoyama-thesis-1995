@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>造船における設計・生産情報の獲得支援のためのモデリングに関する研究（復元版）</title>
+<meta name="claude:search" content="青山和浩の博士論文（1995年，東京大学）『造船における設計・生産情報の獲得支援のためのモデリングに関する研究』の復元版をブラウザで読むための電子書籍。目次・全文検索・図237点の一覧と拡大表示・図表参照のリンクを備える。造船CAD，製品モデル，設計変更，生産計画，オブジェクト指向。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#16181c);--paper:light-dark(#fffdf8,#1e2126);--panel:light-dark(#fbfaf6,#1a1c20);--card:light-dark(#fff,#23262c);--soft:light-dark(#f3efe5,#2a2e35);--hov:light-dark(#f0ece3,#2a2e35);--ink:light-dark(#1f2328,#e6e3dc);--ink2:light-dark(#4a4f57,#bdb9b0);--mute:light-dark(#7a7f87,#8c8f96);--line:light-dark(#e3ded3,#33373e);--acc:light-dark(#1d4e89,#8db4e8);--acc2:light-dark(#e8eef7,#22324a);--mark:light-dark(#ffe58a,#7a6410);--side:300px;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--acc)}
+header{position:fixed;inset:0 0 auto 0;height:54px;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--card);border-bottom:1px solid var(--line);z-index:20}
+header .menu{display:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;cursor:pointer}
+header .ttl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+header .ttl small{font-weight:400;color:var(--mute);margin-left:8px}
+.tabs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.tabs button{border:0;background:var(--card);padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:light-dark(#fff,#16181c)}
+.search{position:relative}
+.search input{width:240px;border:1px solid var(--line);border-radius:9px;padding:6px 10px 6px 30px;background:var(--panel)}
+.search svg{position:absolute;left:9px;top:9px;color:var(--mute)}
+.fsz{display:flex;gap:2px}.fsz button{border:1px solid var(--line);background:var(--card);border-radius:7px;width:34px;height:30px;cursor:pointer;font-size:12px;white-space:nowrap;padding:0}
+aside{position:fixed;top:54px;bottom:0;left:0;width:var(--side);overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:12px 8px 40px;z-index:10}
+aside .ch{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--ink)}
+aside .ch:hover{background:var(--hov)}
+aside .ch.on{background:var(--acc2);color:var(--acc)}
+aside .subs{margin:0 0 6px 10px;border-left:2px solid var(--line);padding-left:4px}
+aside .sub{display:block;padding:3px 10px;color:var(--ink2);text-decoration:none;font-size:13px;border-radius:6px}
+aside .sub.l4{padding-left:22px;font-size:12.5px;color:var(--mute)}
+aside .sub:hover{background:var(--hov)}
+aside .sub.cur{color:var(--acc);font-weight:600}
+aside .meta{font-size:12px;color:var(--mute);padding:10px;border-top:1px solid var(--line);margin-top:10px}
+main{margin:54px 0 0 var(--side);min-height:calc(100% - 54px)}
+.paper{max-width:52em;margin:0 auto;padding:28px 40px 80px;background:var(--paper);min-height:calc(100vh - 54px);box-shadow:0 0 0 1px var(--line)}
+.paper .doc{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:var(--fs);line-height:1.95;letter-spacing:.01em}
+.doc h2{font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:1.6em;margin:.2em 0 .8em;padding-bottom:.4em;border-bottom:2px solid var(--ink)}
+.doc h3{font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:1.22em;margin:2em 0 .6em;scroll-margin-top:70px}
+.doc h4{font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:1.05em;margin:1.6em 0 .5em;scroll-margin-top:70px}
+.doc p{margin:.6em 0;text-align:justify}
+.doc blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--line);color:var(--ink2);background:var(--soft)}
+.doc table{border-collapse:collapse;margin:1em 0;font-size:.85em;line-height:1.5;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;display:block;overflow-x:auto;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc ul,.doc ol{padding-left:1.6em}
+.doc code{font-size:.9em;background:var(--soft);padding:0 .2em;border-radius:3px}
+.doc figure{margin:1.6em auto;text-align:center;scroll-margin-top:70px}
+.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.doc figcaption{font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.8em;color:var(--ink2);margin-top:.4em}
+.doc figcaption strong{color:var(--ink)}
+.doc a.fref,.doc a.tref{text-decoration:none;border-bottom:1px dotted var(--acc)}
+.doc .anchor{display:block;position:relative;top:-70px}
+.doc mark,.hit mark{background:var(--mark);padding:0 1px}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%{background:var(--mark)}100%{background:transparent}}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font-size:14px}
+.pager button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 14px;cursor:pointer;max-width:48%;text-align:left}
+.pager button:hover{border-color:var(--acc)}
+.pager small{display:block;color:var(--mute)}
+.cover{font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.cover h1{font-size:1.5em;margin:0 0 .3em;line-height:1.4}
+.cover p{color:var(--ink2);font-size:13px;margin:.3em 0}
+/* gallery */
+.gal{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
+.galbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.galbar select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card)}
+.galbar .cnt{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card .im{height:160px;display:flex;align-items:center;justify-content:center;background:#fafaf7;border-bottom:1px solid var(--line)}
+.card img{max-width:100%;max-height:150px}
+.card .cp{padding:8px 10px;font-size:12px;line-height:1.45}
+.card .cp b{display:block;color:var(--acc)}
+/* search results */
+.res{max-width:52em;margin:0 auto;padding:20px 30px 60px}
+.res h2{font-size:16px;margin:0 0 12px}
+.hit{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;cursor:pointer}
+.hit:hover{border-color:var(--acc)}
+.hit .where{font-size:12px;color:var(--acc);font-weight:600}
+.hit .snip{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.empty{color:var(--mute)}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(20,22,26,.88);display:none;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb .lbtop{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.lb .lbtop .cap{flex:1;font-size:14px}
+.lb button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 12px;cursor:pointer}
+.lb .stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px}
+.lb .stage img{background:#fff;max-width:100%;max-height:100%;cursor:zoom-in}
+.lb .stage.zoom{align-items:flex-start;justify-content:flex-start}
+.lb .stage.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+@media (max-width:900px){
+  :root{--side:0px}
+  header .menu{display:block}
+  header .ttl small{display:none}
+  .search input{width:140px}
+  aside{width:290px;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 20px rgba(0,0,0,.12)}
+  body.side aside{transform:none}
+  .paper{padding:20px 18px 60px}
+  .fsz{display:none}
+}
+@media print{header,aside,.pager{display:none}main{margin:0}.paper{box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="menu" id="menu" aria-label="目次">☰</button>
+  <div class="ttl" id="ttl"></div>
+  <div class="tabs"><button id="tBody" class="on">本文</button><button id="tFig">図の一覧</button></div>
+  <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="全文を検索"></div>
+  <div class="fsz"><button id="fsm" title="文字を小さく">A-</button><button id="fsp" title="文字を大きく">A+</button></div>
+</header>
+<aside id="side"></aside>
+<main id="main"></main>
+<div class="lb" id="lb">
+  <div class="lbtop"><div class="cap" id="lbcap"></div><button id="lbprev">◀ 前の図</button><button id="lbnext">次の図 ▶</button><button id="lbgo">本文で見る</button><button id="lbclose">閉じる ✕</button></div>
+  <div class="stage" id="lbstage"><img id="lbimg" alt=""></div>
+</div>
+<script>
+const D=/*__DATA__*/null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// figures are packed per chapter (figs packN.json) and turned into blob URLs on demand
+const packs={},urls={};
+function pack(n){if(!packs[n])packs[n]=fetch('packs/fig'+n+'.json').then(r=>r.json()).then(d=>{for(const[k,b] of Object.entries(d)){const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);urls[k]=URL.createObjectURL(new Blob([a],{type:'image/webp'}))}}).catch(()=>{});return packs[n]}
+function figURL(id){return pack(id.split('-')[0]).then(()=>urls[id])}
+function fillImgs(root){const need=new Set();root.querySelectorAll('img[data-f]').forEach(im=>{if(!im.src)need.add(im.dataset.f.split('-')[0])});
+  need.forEach(n=>pack(n).then(()=>root.querySelectorAll('img[data-f]').forEach(im=>{if(!im.getAttribute('src')&&urls[im.dataset.f])im.src=urls[im.dataset.f]})));}
+const st={view:'body',ch:0,q:''};
+const figIdx=Object.fromEntries(D.figs.map((f,i)=>[f.id,i]));
+$('#ttl').innerHTML=esc(D.title)+'<small>青山和浩 博士論文（1995）復元版</small>';
+document.title=D.title+'（復元版）';
+let fs=17;try{fs=+localStorage.getItem('fs')||17}catch(e){}
+const setFs=v=>{fs=Math.max(13,Math.min(24,v));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('fs',fs)}catch(e){}};
+setFs(fs);$('#fsm').onclick=()=>setFs(fs-1);$('#fsp').onclick=()=>setFs(fs+1);
+$('#menu').onclick=()=>document.body.classList.toggle('side');
+
+function side(){const a=$('#side');a.innerHTML='';
+  D.ch.forEach((c,i)=>{const b=document.createElement('button');b.className='ch'+(i===st.ch&&st.view==='body'?' on':'');b.textContent=c.title;b.onclick=()=>go({view:'body',ch:i});a.appendChild(b);
+    if(i===st.ch&&st.view==='body'){const hs=D.heads.filter(h=>h.ch===i&&h.lvl<=4);if(hs.length){const d=document.createElement('div');d.className='subs';
+      hs.forEach(h=>{const x=document.createElement('a');x.className='sub l'+h.lvl;x.href='#'+h.id;x.dataset.id=h.id;x.textContent=h.t;x.onclick=e=>{e.preventDefault();scrollToId(h.id);document.body.classList.remove('side')};d.appendChild(x)});a.appendChild(d);}}});
+  const m=document.createElement('div');m.className='meta';m.innerHTML=`図 ${D.figs.length} 点・表 ${D.tabs.length} 点<br>本文はOCRを校正して復元したもの。図は原本ページから切り出して掲載。原本との照合は未了。`;a.appendChild(m);}
+
+function renderBody(){const c=D.ch[st.ch];const M=$('#main');
+  const cover=st.ch===0?`<div class="cover"><h1>${esc(D.title)}</h1><p>青山和浩　東京大学 博士論文（平成7年）</p><p>${esc(D.note)}</p></div>`:'';
+  const prev=D.ch[st.ch-1],next=D.ch[st.ch+1];
+  M.innerHTML=`<div class="paper"><div class="doc" id="doc">${cover}<h2>${esc(c.title)}</h2><div id="chbody">${c.html}</div></div><div class="pager">${prev?`<button id="pv"><small>前の章</small>${esc(prev.title)}</button>`:'<span></span>'}${next?`<button id="nx"><small>次の章</small>${esc(next.title)}</button>`:'<span></span>'}</div></div>`;
+  if(prev)$('#pv').onclick=()=>go({view:'body',ch:st.ch-1});if(next)$('#nx').onclick=()=>go({view:'body',ch:st.ch+1});
+  M.querySelectorAll('img[data-fig]').forEach(im=>im.onclick=()=>openLb(im.dataset.fig));
+  M.querySelectorAll('a.fref').forEach(a=>a.onclick=e=>{e.preventDefault();openLb(a.dataset.fig)});
+  M.querySelectorAll('a.tref').forEach(a=>a.onclick=e=>{e.preventDefault();scrollToId(a.getAttribute('href').slice(1))});
+  fillImgs(M);observeHeads();}
+
+let obs=null;
+function observeHeads(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('aside .sub').forEach(x=>{const on=x.dataset.id===e.target.id;x.classList.toggle('cur',on);if(on)x.scrollIntoView({block:'nearest'})})}})},{rootMargin:'-60px 0px -75% 0px'});
+  document.querySelectorAll('#doc h3,#doc h4').forEach(h=>obs.observe(h));}
+
+function scrollToId(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({block:'start'});const t=el.tagName==='A'?el.nextElementSibling:el;if(t){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}history.replaceState(null,'','#'+(id.startsWith('c')?id:'c'+st.ch)+'');}
+
+function renderGal(){const M=$('#main');
+  const opts=['<option value="-1">すべての章</option>'].concat(D.ch.map((c,i)=>D.figs.some(f=>f.ch===i)?`<option value="${i}">${esc(c.title)}</option>`:'')).join('');
+  M.innerHTML=`<div class="gal"><div class="galbar"><select id="gch">${opts}</select><span class="cnt" id="gcnt"></span><span class="empty">図をクリックすると拡大し，前後の図へ移れます。</span></div><div class="grid" id="grid"></div></div>`;
+  const draw=()=>{const v=+$('#gch').value;const fs2=D.figs.filter(f=>v<0||f.ch===v);$('#gcnt').textContent=fs2.length+' 点';
+    $('#grid').innerHTML=fs2.map(f=>`<div class="card" data-fig="${f.id}"><div class="im"><img loading="lazy" data-f="${f.id}" alt=""></div><div class="cp"><b>Fig.${f.id}</b>${esc(f.cap.replace(/^Fig\.\S+\s*/,''))}</div></div>`).join('');
+    $('#grid').querySelectorAll('.card').forEach(c=>c.onclick=()=>openLb(c.dataset.fig));fillImgs($('#grid'));};
+  $('#gch').onchange=draw;draw();}
+
+function search(q){const M=$('#main');q=q.trim();if(!q){go({view:'body'});return}
+  const hits=[];const lq=q.toLowerCase();
+  D.ch.forEach((c,ci)=>{const t=c.text,lt=t.toLowerCase();let p=0,n=0;while((p=lt.indexOf(lq,p))>=0&&n<200){hits.push({ci,p,s:t.slice(Math.max(0,p-50),p+q.length+70),o:Math.min(50,p)});p+=q.length;n++}});
+  D.figs.forEach(f=>{if(f.cap.toLowerCase().includes(lq))hits.unshift({fig:f.id,s:f.cap})});
+  const mk=(s)=>esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`);
+  M.innerHTML=`<div class="res"><h2>「${esc(q)}」の検索結果：${hits.length>=200?'200件以上':hits.length+'件'}</h2>${hits.length?hits.slice(0,300).map((h,i)=>`<div class="hit" data-i="${i}"><div class="where">${h.fig?'図 Fig.'+h.fig:esc(D.ch[h.ci].title)}</div><div class="snip">${h.fig?'':'…'}${mk(h.s)}${h.fig?'':'…'}</div></div>`).join(''):'<p class="empty">見つかりませんでした。</p>'}</div>`;
+  M.querySelectorAll('.hit').forEach(el=>el.onclick=()=>{const h=hits[+el.dataset.i];if(h.fig){openLb(h.fig);return}
+    let k=0;for(let j=0;j<hits.indexOf(h);j++)if(hits[j].ci===h.ci)k++;go({view:'body',ch:h.ci},()=>markNth(q,k))});}
+
+function markNth(q,k){const root=$('#chbody');if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const map=[];let str='',n,prevWs=true;
+  while(n=w.nextNode()){const v=n.nodeValue;for(let i=0;i<v.length;i++){const ws=/\s/.test(v[i]);if(ws&&prevWs)continue;str+=ws?' ':v[i].toLowerCase();map.push([n,i]);prevWs=ws}
+    if(!prevWs){str+=' ';map.push([n,v.length]);prevWs=true}}
+  const lq=q.toLowerCase().replace(/\s+/g,' ');let p=-1,c=0;while((p=str.indexOf(lq,p+1))>=0){if(c===k)break;c++}
+  if(p<0)return;const a=map[p],b=map[p+lq.length-1];if(!a||!b)return;
+  const r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]+1);
+  const m=document.createElement('mark');try{r.surroundContents(m)}catch(e){const el=a[0].parentElement;el.classList.add('flash');el.scrollIntoView({block:'center'});return}
+  m.scrollIntoView({block:'center'});}
+
+function go(s,after){Object.assign(st,s);$('#tBody').classList.toggle('on',st.view==='body');$('#tFig').classList.toggle('on',st.view==='fig');
+  if(st.view==='body'){renderBody();window.scrollTo(0,0);history.replaceState(null,'','#c'+st.ch)}else{renderGal();window.scrollTo(0,0);history.replaceState(null,'','#figs')}
+  side();document.body.classList.remove('side');if(after)setTimeout(after,30);}
+
+// lightbox
+let lbCur=null;
+function openLb(id){const f=D.figs[figIdx[id]];if(!f)return;lbCur=id;$('#lbimg').removeAttribute('src');figURL(id).then(u=>{if(lbCur===id)$('#lbimg').src=u});$('#lbcap').textContent=f.cap+'（'+D.ch[f.ch].title+'）';$('#lbstage').classList.remove('zoom');$('#lb').classList.add('on');}
+function stepLb(d){const i=figIdx[lbCur]+d;if(i>=0&&i<D.figs.length)openLb(D.figs[i].id)}
+$('#lbclose').onclick=()=>$('#lb').classList.remove('on');
+$('#lbprev').onclick=()=>stepLb(-1);$('#lbnext').onclick=()=>stepLb(1);
+$('#lbimg').onclick=()=>$('#lbstage').classList.toggle('zoom');
+$('#lbstage').onclick=e=>{if(e.target.id==='lbstage')$('#lb').classList.remove('on')};
+$('#lbgo').onclick=()=>{const f=D.figs[figIdx[lbCur]];$('#lb').classList.remove('on');go({view:'body',ch:f.ch},()=>scrollToId('fig-'+f.id))};
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)});
+
+$('#tBody').onclick=()=>go({view:'body'});$('#tFig').onclick=()=>go({view:'fig'});
+let qt=null;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{if(e.target.value.trim())search(e.target.value);},250)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qt);search(e.target.value)}if(e.key==='Escape'){e.target.value='';go({view:'body'})}});
+
+// initial route
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='figs'){go({view:'fig'});return}
+  const m=h.match(/^c(\d+)(-h\d+)?$/);if(m){const ch=Math.min(+m[1],D.ch.length-1);go({view:'body',ch},m[2]?()=>scrollToId(h):null);return}
+  const f=h.match(/^fig-(.+)$/);if(f&&figIdx[f[1]]!=null){go({view:'body',ch:D.figs[figIdx[f[1]]].ch},()=>scrollToId(h));return}
+  go({view:'body',ch:0});}
+route();addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='c'+st.ch&&h!=='figs')route()});
+</script>
+</body>
+</html>
